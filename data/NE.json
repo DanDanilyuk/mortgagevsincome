@@ -2,33 +2,22 @@
   "single_costs": [
     {
       "type": "single",
-      "date": "2016-12-01",
-      "total_cost": 265150,
-      "single_income": 36930,
-      "cost_to_income": "7.18",
+      "date": "2016-12-08",
+      "total_cost": 266746,
+      "single_income": 36951,
+      "cost_to_income": "7.22",
       "home_price": 152794,
-      "mortgage_rate": "4.08",
+      "mortgage_rate": "4.13",
       "observed": true,
       "cpi": 242.637
     },
     {
       "type": "single",
-      "date": "2016-12-08",
-      "total_cost": 267017,
-      "single_income": 36951,
-      "cost_to_income": "7.23",
-      "home_price": 152949,
-      "mortgage_rate": "4.13",
-      "observed": false,
-      "cpi": 242.637
-    },
-    {
-      "type": "single",
       "date": "2016-12-15",
-      "total_cost": 268243,
+      "total_cost": 268228,
       "single_income": 36977,
       "cost_to_income": "7.25",
-      "home_price": 153101,
+      "home_price": 153092,
       "mortgage_rate": "4.16",
       "observed": false,
       "cpi": 242.637
@@ -36,10 +25,10 @@
     {
       "type": "single",
       "date": "2016-12-22",
-      "total_cost": 273019,
+      "total_cost": 273005,
       "single_income": 37004,
       "cost_to_income": "7.38",
-      "home_price": 153249,
+      "home_price": 153241,
       "mortgage_rate": "4.30",
       "observed": false,
       "cpi": 242.637
@@ -5794,33 +5783,22 @@
   "household_costs": [
     {
       "type": "household",
-      "date": "2016-12-01",
-      "total_cost": 265150,
-      "household_income": 51702,
-      "cost_to_income": "5.13",
+      "date": "2016-12-08",
+      "total_cost": 266746,
+      "household_income": 51731,
+      "cost_to_income": "5.16",
       "home_price": 152794,
-      "mortgage_rate": "4.08",
+      "mortgage_rate": "4.13",
       "observed": true,
       "cpi": 242.637
     },
     {
       "type": "household",
-      "date": "2016-12-08",
-      "total_cost": 267017,
-      "household_income": 51731,
-      "cost_to_income": "5.16",
-      "home_price": 152949,
-      "mortgage_rate": "4.13",
-      "observed": false,
-      "cpi": 242.637
-    },
-    {
-      "type": "household",
       "date": "2016-12-15",
-      "total_cost": 268243,
+      "total_cost": 268228,
       "household_income": 51768,
       "cost_to_income": "5.18",
-      "home_price": 153101,
+      "home_price": 153092,
       "mortgage_rate": "4.16",
       "observed": false,
       "cpi": 242.637
@@ -5828,10 +5806,10 @@
     {
       "type": "household",
       "date": "2016-12-22",
-      "total_cost": 273019,
+      "total_cost": 273005,
       "household_income": 51805,
       "cost_to_income": "5.27",
-      "home_price": 153249,
+      "home_price": 153241,
       "mortgage_rate": "4.30",
       "observed": false,
       "cpi": 242.637
@@ -11584,25 +11562,25 @@
     }
   ],
   "metadata": {
-    "generated_at": "2026-11-25T18:16:17-05:00",
+    "generated_at": "2026-12-03T11:49:39-05:00",
     "state": "NE",
     "state_name": "Nebraska",
     "frequency": "weekly_thursday_aligned",
     "date_range": {
-      "start": "2016-12-01",
+      "start": "2016-12-08",
       "end": "2026-11-25",
       "last_actual_home_price": "2026-10-01",
       "last_actual_income": "2026-10-01"
     },
     "counts": {
-      "total": 522,
-      "actual": 514,
+      "total": 521,
+      "actual": 513,
       "estimated": 8,
       "income_estimated": 8
     },
     "series_quality": {
       "observed": 119,
-      "interpolated": 399,
+      "interpolated": 398,
       "extrapolated": 4
     },
     "data_sources": {
