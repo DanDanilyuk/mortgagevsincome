@@ -1016,9 +1016,7 @@ const state = {
     let activeIdx = -1;
     let isFiltered = false;
 
-    const stateNameFor = code => STATE_NAMES[code] || code || 'U.S.A';
-    const setInputToCurrent = () => { input.value = stateNameFor(dom.stateSelect.value); };
-    setInputToCurrent();
+    resetComboboxText();
 
     const renderList = filter => {
       filtered = filterStates(items, filter);
@@ -1081,12 +1079,12 @@ const state = {
 
     const commit = code => {
       if (!code) return;
-      input.value = stateNameFor(code);
       closeList();
       if (dom.stateSelect.value !== code) {
         dom.stateSelect.value = code;
         dom.stateSelect.dispatchEvent(new Event('change'));
       }
+      resetComboboxText();
     };
 
     input.addEventListener('focus', () => {
@@ -1129,12 +1127,12 @@ const state = {
             // Nothing typed, so the full list is showing: keep the current state. (With no match,
             // the "No matching state" row stays up instead.)
             closeList();
-            setInputToCurrent();
+            resetComboboxText();
           }
         }
       } else if (e.key === 'Escape') {
         closeList();
-        setInputToCurrent();
+        resetComboboxText();
         // APG: keep focus in the textbox rather than dropping it to <body> on close.
         input.focus();
       }
@@ -1153,7 +1151,7 @@ const state = {
     // Tabbing or clicking away closes the popup and restores the committed state's name.
     input.addEventListener('blur', () => {
       closeList();
-      setInputToCurrent();
+      resetComboboxText();
     });
 
     list.addEventListener('mousedown', e => {
@@ -1164,7 +1162,7 @@ const state = {
       if (li) commit(li.dataset.code);
     });
 
-    dom.stateSelect.addEventListener('change', setInputToCurrent);
+    dom.stateSelect.addEventListener('change', resetComboboxText);
   };
 
   const toggleTableView = () => {
@@ -1317,6 +1315,15 @@ const state = {
     resizeSelect();
   };
 
+  // Puts the selected state's name back in the desktop combobox. While the box has focus the name
+  // is selected too, so typing replaces it instead of adding to it ("Texasohio").
+  const resetComboboxText = () => {
+    const input = dom.comboInput;
+    if (!input) return;
+    input.value = STATE_NAMES[dom.stateSelect.value] || dom.stateSelect.value;
+    if (document.activeElement === input) input.select();
+  };
+
   // Errors whose message is written for site visitors. Anything else (TypeError from a dropped
   // connection, etc.) gets a generic message instead of e.g. "Failed to fetch".
   const userError = message => Object.assign(new Error(message), { userFacing: true });
@@ -1428,10 +1435,9 @@ const state = {
       // A Retry loads a state the select no longer shows: the failed load put it back.
       setSelectedState(stateCode);
       // Programmatic switches (Reset Filters, the ranking grid) set the native select without the
-      // combobox seeing it, so mirror the committed state into the desktop picker here.
-      if (dom.comboInput && document.activeElement !== dom.comboInput) {
-        dom.comboInput.value = STATE_NAMES[stateCode] || stateCode;
-      }
+      // combobox seeing it, so mirror the committed state into the desktop picker here. Not while
+      // it has focus: the visitor may already be typing the next state.
+      if (document.activeElement !== dom.comboInput) resetComboboxText();
       // Sync the ranking-grid ring now that state.currentState holds the committed state.
       if (highlightStateGrid) highlightStateGrid();
       // Fire the national overlay fetch after the main chart is up (non-blocking).
@@ -1447,7 +1453,7 @@ const state = {
       // the native <select>, and the desktop combobox don't claim data we never rendered.
       state.currentState = prevState;
       setSelectedState(prevState);
-      if (dom.comboInput) dom.comboInput.value = STATE_NAMES[prevState] || prevState || 'U.S.A';
+      resetComboboxText();
       // Failed switch reverted to prevState: move the ring back so it never sits on a state
       // we never rendered.
       if (highlightStateGrid) highlightStateGrid();
