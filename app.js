@@ -1234,7 +1234,7 @@ const state = {
     else state.chartInstance.hide(2);
   };
 
-  const buildRetryButton = stateCode => {
+  const buildRetryButton = retry => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn btn-secondary btn-small retry-btn';
@@ -1243,7 +1243,7 @@ const state = {
       // Single-use, so show that the click registered while the refetch runs.
       btn.disabled = true;
       btn.textContent = 'Retrying...';
-      loadData(stateCode);
+      retry();
     }, { once: true });
     return btn;
   };
@@ -1258,10 +1258,10 @@ const state = {
     lm.replaceChildren(spinner, 'Crunching the numbers...');
   };
 
-  const renderRetry = (stateCode, isSwitch, message) => {
+  const renderRetry = (retry, isSwitch, message) => {
     const wrapper = document.createElement('span');
     wrapper.append(`${message} `);
-    wrapper.appendChild(buildRetryButton(stateCode));
+    wrapper.appendChild(buildRetryButton(retry));
     if (isSwitch) {
       dom.updateInfo.replaceChildren(wrapper);
     } else {
@@ -1316,11 +1316,13 @@ const state = {
   // connection, etc.) gets a generic message instead of e.g. "Failed to fetch".
   const userError = message => Object.assign(new Error(message), { userFacing: true });
 
-  // Bootstrapping
-  const loadData = async stateCode => {
-    // Don't commit currentState yet: a failed/timed-out load must leave the UI on the
-    // previously-rendered state, so we only switch on the success path below.
+  // Bootstrapping. `settings` are `state` fields to change together with the state (Reset
+  // Filters passes the default range, view and Y-axis).
+  const loadData = async (stateCode, settings = {}) => {
+    // Don't commit currentState or the settings yet: a failed/timed-out load must leave the UI on
+    // the previously-rendered state, so we only switch on the success path below.
     const prevState = state.currentState;
+    const retry = () => loadData(stateCode, settings);
 
     const myToken = ++fetchToken;
     if (currentFetchController) currentFetchController.abort();
@@ -1375,6 +1377,8 @@ const state = {
 
       // Load succeeded and is still the latest request: commit the new state now.
       state.currentState = stateCode;
+      Object.assign(state, settings);
+      setYAxisLabel();
       state.chartData = json;
       // The national file doubles as the overlay source - no need to fetch it again later.
       if (stateCode === 'ALL') state.nationalCache = json;
@@ -1445,12 +1449,12 @@ const state = {
 
       if (error.name === 'AbortError') {
         // Survived the supersede guard above, so this AbortError is our own 30s timeout.
-        renderRetry(stateCode, isSwitch, "Couldn't load data - network timeout.");
+        renderRetry(retry, isSwitch, "Couldn't load data - network timeout.");
         return;
       }
       console.error(error);
       renderRetry(
-        stateCode,
+        retry,
         isSwitch,
         error.userFacing ? error.message : "Couldn't load data - check your connection and try again.",
       );
@@ -1579,13 +1583,11 @@ const state = {
     dom.btnToggleY.addEventListener('click', () => { toggleYAxis(); syncUrlParams(); });
 
     dom.btnResetFilters.addEventListener('click', () => {
-      state.currentRange = DEFAULTS.range;
-      state.currentView = DEFAULTS.view;
-      state.yAxisZero = DEFAULTS.yaxis === 'zero';
-      dom.stateSelect.value = DEFAULTS.state;
-      setYAxisLabel();
-      resizeSelect();
-      loadData(DEFAULTS.state);
+      loadData(DEFAULTS.state, {
+        currentRange: DEFAULTS.range,
+        currentView: DEFAULTS.view,
+        yAxisZero: DEFAULTS.yaxis === 'zero',
+      });
     });
 
     // State market selector
