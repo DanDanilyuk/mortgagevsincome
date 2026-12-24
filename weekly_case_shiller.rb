@@ -701,6 +701,9 @@ end
 class WeeklyCaseShiller
   def run
     options = CLIParser.parse
+    # Taken before the first fetch, for every file: upstream_check.rb looks for sources updated
+    # after this time, so an update that lands during the run must not look older than it.
+    generated_at = Time.now.iso8601
     fetcher = DataFetcher.new(options[:bls_api_key], options[:fred_api_key], options[:start_date])
 
     puts "📊 Fetching shared data from APIs..."
@@ -771,7 +774,7 @@ class WeeklyCaseShiller
       multiplier = entry[:value]
       multiplier_source = entry[:source]
       begin
-        generate_state_data(fetcher, state_code, income_data, thursday_dates, mortgage_aligned, multiplier, qcew_year, multiplier_source, cpi_observations)
+        generate_state_data(fetcher, state_code, income_data, thursday_dates, mortgage_aligned, multiplier, qcew_year, multiplier_source, cpi_observations, generated_at: generated_at)
       rescue => e
         puts "❌ Failed to generate data for #{state_code}: #{sanitize_for_log(e.message)}"
         failed_states << state_code
@@ -833,7 +836,7 @@ class WeeklyCaseShiller
 
   private
 
-  def generate_state_data(fetcher, state_code, income_data, thursday_dates, mortgage_aligned, income_multiplier, qcew_year, multiplier_source, cpi_observations = [])
+  def generate_state_data(fetcher, state_code, income_data, thursday_dates, mortgage_aligned, income_multiplier, qcew_year, multiplier_source, cpi_observations = [], generated_at:)
     series_id = STATE_FRED_SERIES[state_code]
     state_name = STATE_NAMES[state_code]
     puts "\n" + "=" * 60
@@ -907,7 +910,7 @@ class WeeklyCaseShiller
       single_costs: single_costs,
       household_costs: household_costs,
       metadata: {
-        generated_at: Time.now.iso8601,
+        generated_at: generated_at,
         state: state_code,
         state_name: state_name,
         frequency: 'weekly_thursday_aligned',

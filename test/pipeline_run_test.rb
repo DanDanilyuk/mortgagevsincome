@@ -75,4 +75,30 @@ class PipelineRunTest < Minitest::Test
       assert_equal 1.2, sources['qcew_income_multiplier']
     end
   end
+
+  # upstream_check.rb runs the pipeline again when a source was updated after generated_at. An
+  # update that lands while this run is still fetching may not be in the files, so it must be newer
+  # than the time on every one of them.
+  def test_files_carry_the_time_from_before_the_first_request
+    real_now = Time.method(:now)
+    clock = start = Time.new(2026, 7, 16, 12, 10, 0, '-04:00')
+    standard = OfflineApis.new
+    answer_a_minute_later = ->(body) { clock += 60; [200, body] }
+    apis = OfflineApis.new(
+      bls: ->(_) { answer_a_minute_later.(standard.bls_body) },
+      fred: ->(path) { answer_a_minute_later.(standard.fred_body(path)) }
+    )
+
+    in_new_directory do
+      Time.define_singleton_method(:now) { clock }
+      run_pipeline(apis: apis)
+
+      files = ['weekly_case_shiller_output.json', *Dir.glob('data/??.json')]
+      times = files.map { |file| Time.parse(read_json(file).dig('metadata', 'generated_at')) }
+      assert_equal 52, files.length
+      assert_equal [start], times.uniq
+    end
+  ensure
+    Time.define_singleton_method(:now, real_now)
+  end
 end
