@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { filterStates, stepOptionIndex } from '../../modules/stateSearch.js';
+import { filterStates, bestMatch, stepOptionIndex } from '../../modules/stateSearch.js';
 
 const items = [
   { code: 'ALL', name: 'U.S.A', aliases: ['us', 'united states'] },
@@ -51,6 +51,26 @@ describe('filterStates', () => {
 
   it('returns an empty list when nothing matches', () => {
     assert.deepEqual(filterStates(items, 'zzz'), []);
+  });
+});
+
+describe('bestMatch', () => {
+  it('is the top-ranked state for a typed query', () => {
+    assert.equal(bestMatch(items, 'ne').code, 'NE');
+    assert.equal(bestMatch(items, ' virginia ').code, 'VA');
+  });
+
+  it('is null when nothing was typed, not the first state in the list', () => {
+    assert.equal(bestMatch(items, ''), null);
+    assert.equal(bestMatch(items, '   '), null);
+  });
+
+  it('is null for a query that is only dots, which the search ignores', () => {
+    assert.equal(bestMatch(items, '.'), null);
+  });
+
+  it('is null when nothing matches', () => {
+    assert.equal(bestMatch(items, 'zzz'), null);
   });
 });
 

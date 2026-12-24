@@ -25,6 +25,11 @@ export const filterStates = (items, query) => {
     .map(x => x.item);
 };
 
+// The state Enter picks for a typed query, or null when nothing matches. Also null when nothing
+// was typed: an empty query matches every state, so its first result (U.S.A) isn't a choice.
+export const bestMatch = (items, query) =>
+  (normalize(query.trim()) ? filterStates(items, query)[0] ?? null : null);
+
 // Option index an ArrowDown (direction 1) / ArrowUp (direction -1) moves the highlight to, or
 // -1 for an empty list. With nothing highlighted yet (activeIdx -1) the move starts beside the
 // committed option at `anchorIdx`, so arrowing through the freshly opened list continues from

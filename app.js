@@ -29,7 +29,7 @@ import { computeDelta } from './modules/deltas.js';
 import { isOverlayVisible, buildOverlayData, shouldIncludeLegendItem } from './modules/overlay.js';
 import { qualityLabel, estimationBadge, estimatedRegionSpan } from './modules/quality.js';
 import { viewVisibility, viewAfterLegendToggle } from './modules/view.js';
-import { filterStates, stepOptionIndex } from './modules/stateSearch.js';
+import { filterStates, bestMatch, stepOptionIndex } from './modules/stateSearch.js';
 import { rankIntensities } from './modules/ranking.js';
 import { isChartPan } from './modules/chartInput.js';
 
@@ -1119,8 +1119,15 @@ const state = {
         } else {
           // No highlighted option: take the best match for what's typed ("ne" -> Nebraska,
           // "texas" -> Texas). Untouched input holds the current state's name, so this is a no-op.
-          const best = filterStates(items, input.value)[0];
-          if (best) commit(best.code);
+          const best = bestMatch(items, input.value);
+          if (best) {
+            commit(best.code);
+          } else if (filtered.length) {
+            // Nothing typed, so the full list is showing: keep the current state. (With no match,
+            // the "No matching state" row stays up instead.)
+            closeList();
+            setInputToCurrent();
+          }
         }
       } else if (e.key === 'Escape') {
         closeList();
