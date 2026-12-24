@@ -777,12 +777,13 @@ class WeeklyCaseShiller
 
     # Build a small index file with the latest ratio per state - powers the
     # choropleth map and any future rankings UI without fanning out 51 fetches.
-    build_state_index(states_to_generate)
+    # Always every state on disk: a `--state CA` run must not drop the other 50 rows.
+    build_state_index(STATE_NAMES.keys)
   end
 
-  def build_state_index(states_to_generate)
+  def build_state_index(state_codes)
     rows = []
-    states_to_generate.each do |state_code|
+    state_codes.each do |state_code|
       next if state_code == 'US'  # national output lives at the repo root, not data/
       path = File.join(STATE_DATA_DIR, "#{state_code}.json")
       next unless File.exist?(path)

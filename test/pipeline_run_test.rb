@@ -1,0 +1,56 @@
+require_relative 'test_helper'
+require_relative 'offline_apis'
+require 'tmpdir'
+
+# Runs the whole pipeline in an empty directory with only the network replaced, and checks the
+# files it writes.
+class PipelineRunTest < Minitest::Test
+  def in_new_directory(&block)
+    Dir.mktmpdir { |dir| Dir.chdir(dir, &block) }
+  end
+
+  # Same as `ruby weekly_case_shiller.rb <args>`. Returns what it printed.
+  def run_pipeline(*args, apis: OfflineApis.new)
+    argv = ARGV.dup
+    ARGV.replace(['--bls-api-key', 'bls-key', '--fred-api-key', 'fred-key', *args])
+    capture_io { apis.stub { WeeklyCaseShiller.new.run } }.join
+  ensure
+    ARGV.replace(argv)
+  end
+
+  def read_json(path)
+    JSON.parse(File.read(path))
+  end
+
+  def index_rows
+    read_json('data/index.json')['states'].to_h { |row| [row['state'], row] }
+  end
+
+  def test_full_run_writes_every_state_and_the_index
+    in_new_directory do
+      run_pipeline
+
+      assert_equal 51, Dir.glob('data/??.json').length
+      assert_equal 'US', read_json('weekly_case_shiller_output.json').dig('metadata', 'state')
+      assert_equal 51, index_rows.length
+    end
+  end
+
+  def test_single_state_run_updates_that_state_and_keeps_the_rest_of_the_index
+    in_new_directory do
+      run_pipeline
+      before = index_rows
+      flat_500k = OfflineApis::MONTHS.map { |d| { 'date' => d.to_s, 'value' => '500000' } }
+      standard = OfflineApis.new
+      apis = OfflineApis.new(fred: ->(path) {
+        [200, path.include?('CAUCSFR') ? JSON.generate('observations' => flat_500k) : standard.fred_body(path)]
+      })
+
+      run_pipeline('--state', 'CA', apis: apis)
+
+      assert_equal 51, index_rows.length
+      assert_equal 500_000, index_rows['CA']['latest_home_price']
+      assert_equal before['TX'], index_rows['TX']
+    end
+  end
+end
