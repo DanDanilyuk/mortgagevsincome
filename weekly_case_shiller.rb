@@ -384,6 +384,10 @@ class DataFetcher
       raise "BLS API error (HTTP #{response.code}): #{sanitize_for_log(response.body[0..200])}" unless response.code.to_i == 200
       parsed = JSON.parse(response.body)
       raise "BLS API error: #{parsed['message']}" unless parsed['status'] == 'REQUEST_SUCCEEDED'
+      # Too many years in one request (the limit is 20, or 10 without a key) still "succeeds", but
+      # the newest years are left out and would be extrapolated.
+      shortened = Array(parsed['message']).grep(/Year range has been reduced/).first
+      raise "BLS API error: #{shortened}" if shortened
       parsed
     end
   end
@@ -588,7 +592,6 @@ end
 class MortgageCalculator
   def self.normalize_income_data(raw_data)
     data = raw_data.dig('Results', 'series', 0, 'data')&.reverse || []
-    cutoff_date = Date.new(Date.today.year - DEFAULT_YEARS_BACK, 1, 1)
 
     data.filter_map do |entry|
       year = entry['year'].to_s
@@ -599,7 +602,6 @@ class MortgageCalculator
         next
       end
       date = Date.new(year.to_i, period_match[1].to_i, 1)
-      next if date < cutoff_date
       value = strict_float(entry['value'], 'BLS income')
       next unless value
       { date: date.to_s, value: value }

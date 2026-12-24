@@ -36,6 +36,17 @@ class NormalizeIncomeDataTest < Minitest::Test
     assert_in_delta 1300.0, result.last[:value]
   end
 
+  # `--start-date` decides how far back the income goes, and the BLS request already applies it.
+  def test_keeps_months_older_than_the_default_ten_years
+    raw = build_raw([
+      monthly(2008, 'M02', 'February', '610.00'),
+      monthly(2008, 'M01', 'January',  '600.00')
+    ])
+
+    result = MortgageCalculator.normalize_income_data(raw)
+    assert_equal ['2008-01-01', '2008-02-01'], result.map { |month| month[:date] }
+  end
+
   def test_skips_annual_average_entries
     year = Date.today.year
     raw = build_raw([
