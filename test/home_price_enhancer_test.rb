@@ -87,6 +87,28 @@ class HomePriceEnhancerTest < Minitest::Test
     end
   end
 
+  # The 10-year window opens mid-month, so its first week can be three weeks after a release.
+  def test_first_week_does_not_borrow_a_release_from_weeks_earlier
+    monthly = [obs('2016-12-01', 100_000), obs('2017-01-01', 103_100), obs('2017-02-01', 106_200)]
+    thursdays = thursdays_between(Date.new(2016, 12, 22), Date.new(2017, 1, 26))
+
+    first = silence_io { HomePriceEnhancer.match_thursday_dates(monthly, thursdays) }.first
+
+    refute first['observed'], 'December 22 is not the December 1 release'
+    assert_in_delta 102_100, first['value'].to_f, 1, '21 of the 31 days from 100,000 to 103,100'
+  end
+
+  # Thanksgiving week is published on Wednesday, so December 1, 2024 is 4 days from both neighbours.
+  def test_release_four_days_from_the_nearest_week_is_still_observed
+    monthly = [obs('2024-11-01', 100_000), obs('2024-12-01', 103_000), obs('2025-01-01', 106_000)]
+    weeks = %w[2024-11-07 2024-11-14 2024-11-21 2024-11-27 2024-12-05 2024-12-12].map { |d| Date.parse(d) }
+
+    rows = silence_io { HomePriceEnhancer.match_thursday_dates(monthly, weeks) }.to_h { |r| [r['date'], r] }
+
+    assert rows['2024-11-27']['observed']
+    assert_equal 103_000.0, rows['2024-11-27']['value'].to_f
+  end
+
   # Prices rise 3% a month through the 2026-08-01 release; the weeks run on past it.
   def rows_around_the_last_release
     monthly = (1..8).map { |m| obs("2026-0#{m}-01", (300_000 * 1.03**(m - 1)).round(2)) }

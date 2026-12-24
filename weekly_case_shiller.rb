@@ -16,6 +16,9 @@ DEFAULT_YEARS_BACK = 10
 # consistent with BLS data on household income vs individual wages.
 HOUSEHOLD_MULTIPLIER = 1.4
 MAX_RATE_GAP_DAYS = 14
+# Farthest a week can be from a monthly home-price release and still count as "observed".
+# Release weeks are up to 8 days apart around holidays, which leaves 4 days on either side.
+MAX_OBSERVED_GAP_DAYS = 4
 OUTPUT_FILE = 'weekly_case_shiller_output.json'
 STATE_DATA_DIR = 'data'
 
@@ -482,9 +485,6 @@ class HomePriceEnhancer
     unless last_actual_value
       raise "Last home-price observation has invalid value (#{last_actual['value'].inspect}) for #{last_actual_date}"
     end
-    last_actual_year = last_actual_date.year
-    last_actual_month = last_actual_date.month
-    last_actual_end = Date.new(last_actual_year, last_actual_month, -1)
 
     # Calculate monthly growth rate from last 6 months
     monthly_growth_rate = 0.0
@@ -520,9 +520,9 @@ class HomePriceEnhancer
     # "observed" (uses the actual monthly value directly, not interpolated).
     observed_thursday_map = {}
     control_dates.each_with_index do |cd, i|
-      next unless cd <= last_actual_end
-      closest = thursday_dates.select { |t| t <= last_actual_end }.min_by { |t| (t - cd).abs }
-      observed_thursday_map[closest] = control_values[i] if closest
+      closest = thursday_dates.min_by { |t| (t - cd).abs }
+      next unless closest && (closest - cd).abs <= MAX_OBSERVED_GAP_DAYS
+      observed_thursday_map[closest] = control_values[i]
     end
 
     thursday_dates.each do |thursday|
