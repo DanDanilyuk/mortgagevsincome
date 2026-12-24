@@ -381,9 +381,9 @@ class DataFetcher
         'registrationkey' => @bls_key
       }
       response = make_post_request(uri, payload)
-      raise "BLS API error (HTTP #{response.code}): #{sanitize_for_log(response.body[0..200])}" unless response.code.to_i == 200
+      raise "BLS API error (HTTP #{response.code}): #{without_bls_key(response.body)[0..200]}" unless response.code.to_i == 200
       parsed = JSON.parse(response.body)
-      raise "BLS API error: #{parsed['message']}" unless parsed['status'] == 'REQUEST_SUCCEEDED'
+      raise "BLS API error: #{without_bls_key(parsed['message'])}" unless parsed['status'] == 'REQUEST_SUCCEEDED'
       # Too many years in one request (the limit is 20, or 10 without a key) still "succeeds", but
       # the newest years are left out and would be extrapolated.
       shortened = Array(parsed['message']).grep(/Year range has been reduced/).first
@@ -407,6 +407,12 @@ class DataFetcher
   end
 
   private
+
+  # BLS quotes a rejected key in its answer, and error text ends up in the log.
+  def without_bls_key(text)
+    text = sanitize_for_log(text)
+    @bls_key.to_s.empty? ? text : text.gsub(@bls_key, '[REDACTED]')
+  end
 
   def make_post_request(uri, payload)
     http = Net::HTTP.new(uri.host, uri.port)
