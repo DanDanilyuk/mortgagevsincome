@@ -1283,6 +1283,25 @@ const state = {
     document.title = stateCode === 'ALL' ? DEFAULT_TITLE : `${name} - ${DEFAULT_TITLE}`;
   };
 
+  // Fits the native select to its selected option, measured in a hidden span.
+  const measureSpan = document.createElement('span');
+  measureSpan.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+  document.body.appendChild(measureSpan);
+  const resizeSelect = () => {
+    const cs = getComputedStyle(dom.stateSelect);
+    measureSpan.style.font = cs.font;
+    measureSpan.style.letterSpacing = cs.letterSpacing;
+    measureSpan.textContent = dom.stateSelect.options[dom.stateSelect.selectedIndex].text;
+    dom.stateSelect.style.width = (measureSpan.offsetWidth + 52) + 'px';
+  };
+
+  // The combobox, the ranking grid and the phone picker all read the native select, so it must
+  // name the state on screen. Otherwise picking that other state fires no change event.
+  const setSelectedState = stateCode => {
+    dom.stateSelect.value = stateCode;
+    resizeSelect();
+  };
+
   // Errors whose message is written for site visitors. Anything else (TypeError from a dropped
   // connection, etc.) gets a generic message instead of e.g. "Failed to fetch".
   const userError = message => Object.assign(new Error(message), { userFacing: true });
@@ -1387,6 +1406,8 @@ const state = {
         initChart();
       }
       syncUrlParams();
+      // A Retry loads a state the select no longer shows: the failed load put it back.
+      setSelectedState(stateCode);
       // Programmatic switches (Reset Filters, the ranking grid) set the native select without the
       // combobox seeing it, so mirror the committed state into the desktop picker here.
       if (dom.comboInput && document.activeElement !== dom.comboInput) {
@@ -1406,7 +1427,7 @@ const state = {
       // Genuine failure of the current load. Restore the previously-shown state so currentState,
       // the native <select>, and the desktop combobox don't claim data we never rendered.
       state.currentState = prevState;
-      if (dom.stateSelect.value !== prevState) dom.stateSelect.value = prevState;
+      setSelectedState(prevState);
       if (dom.comboInput) dom.comboInput.value = STATE_NAMES[prevState] || prevState || 'U.S.A';
       // Failed switch reverted to prevState: move the ring back so it never sits on a state
       // we never rendered.
@@ -1558,16 +1579,6 @@ const state = {
     });
 
     // State market selector
-    const measureSpan = document.createElement('span');
-    measureSpan.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
-    document.body.appendChild(measureSpan);
-    const resizeSelect = () => {
-      const cs = getComputedStyle(dom.stateSelect);
-      measureSpan.style.font = cs.font;
-      measureSpan.style.letterSpacing = cs.letterSpacing;
-      measureSpan.textContent = dom.stateSelect.options[dom.stateSelect.selectedIndex].text;
-      dom.stateSelect.style.width = (measureSpan.offsetWidth + 52) + 'px';
-    };
     resizeSelect();
     // Re-measure once web fonts land (the first pass used fallback metrics) and when the
     // select's font size changes at the mobile breakpoint.
