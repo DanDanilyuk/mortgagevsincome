@@ -1210,23 +1210,19 @@ const state = {
 
   const fetchNationalIfNeeded = async () => {
     if (state.nationalCache || state.currentState === 'ALL') return;
-    // Pin the load that triggered this fetch; a late response must not paint onto a newer state.
-    const myToken = fetchToken;
     try {
       const resp = await fetch('weekly_case_shiller_output.json');
       if (!resp.ok) return;
       state.nationalCache = await resp.json();
-      if (state.chartInstance && state.chartData) {
-        applyNationalOverlay(myToken);
-      }
+      applyNationalOverlay();
     } catch {
       // Silent: overlay is a non-critical enhancement.
     }
   };
 
-  const applyNationalOverlay = myToken => {
-    // Bail if a newer state load has superseded the one that requested this overlay.
-    if (myToken !== undefined && myToken !== fetchToken) return;
+  // Safe to call at any time, also after a newer state load has started: it always draws for the
+  // state on screen, and the national data is the same for every state.
+  const applyNationalOverlay = () => {
     if (!state.chartInstance || !state.chartData) return;
     const ds = state.chartInstance.data.datasets[2];
     if (!ds) return;
