@@ -53,4 +53,26 @@ class PipelineRunTest < Minitest::Test
       assert_equal before['TX'], index_rows['TX']
     end
   end
+
+  # The schema accepts only an integer year, so a null here made CI reject the whole update.
+  def test_run_with_no_qcew_data_omits_the_year_and_flags_the_fallback
+    in_new_directory do
+      run_pipeline(apis: OfflineApis.new(qcew: ->(_) { [404, 'Not Found'] }))
+      sources = read_json('data/CA.json').dig('metadata', 'data_sources')
+
+      refute sources.key?('qcew_year'), "qcew_year is #{sources['qcew_year'].inspect}"
+      assert_equal 'fallback_unavailable', sources['qcew_multiplier_source']
+      assert_equal 1.0, sources['qcew_income_multiplier']
+    end
+  end
+
+  def test_run_with_qcew_data_records_the_year_it_used
+    in_new_directory do
+      run_pipeline
+      sources = read_json('data/CA.json').dig('metadata', 'data_sources')
+
+      assert_equal Date.today.year - 1, sources['qcew_year']
+      assert_equal 1.2, sources['qcew_income_multiplier']
+    end
+  end
 end

@@ -927,7 +927,7 @@ class WeeklyCaseShiller
           qcew_income_multiplier: income_multiplier,
           qcew_year: qcew_year,
           qcew_multiplier_source: multiplier_source
-        },
+        }.compact, # no qcew_year on a fallback run: the schema takes an integer or nothing
         methodology: {
           loan_term_months: LOAN_TERM_MONTHS,
           household_multiplier: HOUSEHOLD_MULTIPLIER,
