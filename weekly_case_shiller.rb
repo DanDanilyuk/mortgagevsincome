@@ -98,6 +98,24 @@ rescue ArgumentError, TypeError
   nil
 end
 
+# Runs the block again after a failure, with exponential backoff; raises the last error.
+def with_retry(description, max_attempts: 3, base_delay: 2)
+  attempts = 0
+  begin
+    attempts += 1
+    yield
+  rescue StandardError => e
+    if attempts < max_attempts
+      delay = base_delay * (2 ** (attempts - 1))
+      puts "  ⚠️  #{description} failed (attempt #{attempts}/#{max_attempts}): #{sanitize_for_log(e.message)}. Retrying in #{delay}s..."
+      sleep delay
+      retry
+    else
+      raise
+    end
+  end
+end
+
 class CLIParser
   def self.parse
     options = {}
@@ -150,16 +168,21 @@ class QCEWFetcher
 
   private
 
+  # Returns the year's CSV, or nil to use the year before. Retried first: a dropped connection
+  # would otherwise move every state to older multipliers for that run.
   def self.fetch_industry_data(year)
-    uri = URI("#{QCEW_BASE_URL}/#{year}/a/industry/10.csv")
-    http = Net::HTTP.new(uri.host, uri.port)
-    http.use_ssl = true
-    http.verify_mode = OpenSSL::SSL::VERIFY_PEER
-    http.open_timeout = 30
-    http.read_timeout = 60
-    response = http.get(uri.request_uri)
-    return nil unless response.code.to_i == 200 && response.body.length > 100
-    response.body
+    with_retry("QCEW data fetch (#{year})") do
+      uri = URI("#{QCEW_BASE_URL}/#{year}/a/industry/10.csv")
+      http = Net::HTTP.new(uri.host, uri.port)
+      http.use_ssl = true
+      http.verify_mode = OpenSSL::SSL::VERIFY_PEER
+      http.open_timeout = 30
+      http.read_timeout = 60
+      response = http.get(uri.request_uri)
+      next nil if response.code.to_i == 404 # not published yet, so trying again won't help
+      raise "QCEW error (HTTP #{response.code})" unless response.code.to_i == 200
+      response.body if response.body.length > 100
+    end
   rescue => e
     puts "  ⚠️  QCEW fetch error: #{sanitize_for_log(e.message)}"
     nil
@@ -380,23 +403,6 @@ class DataFetcher
   end
 
   private
-
-  def with_retry(description, max_attempts: 3, base_delay: 2)
-    attempts = 0
-    begin
-      attempts += 1
-      yield
-    rescue StandardError => e
-      if attempts < max_attempts
-        delay = base_delay * (2 ** (attempts - 1))
-        puts "  ⚠️  #{description} failed (attempt #{attempts}/#{max_attempts}): #{sanitize_for_log(e.message)}. Retrying in #{delay}s..."
-        sleep delay
-        retry
-      else
-        raise
-      end
-    end
-  end
 
   def make_post_request(uri, payload)
     http = Net::HTTP.new(uri.host, uri.port)

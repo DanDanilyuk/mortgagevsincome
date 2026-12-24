@@ -1,7 +1,9 @@
 require_relative 'test_helper'
+require_relative 'offline_apis'
 require 'stringio'
 
-# Covers QCEWFetcher.parse_multipliers - the pure CSV -> multipliers transform.
+# Covers QCEWFetcher.parse_multipliers - the pure CSV -> multipliers transform - and which fetch
+# failures are retried before an older year is used.
 class QCEWFetcherTest < Minitest::Test
   def silence_io
     original_stdout = $stdout
@@ -79,5 +81,51 @@ class QCEWFetcherTest < Minitest::Test
     assert_equal 1.0, result['CA'][:value]
     assert_equal 'fallback_unavailable', result['CA'][:source]
     STATE_FIPS.each_key { |code| assert result.key?(code) }
+  end
+
+  # ---- fetching ----------------------------------------------------------------
+
+  LAST_YEAR = Date.today.year - 1
+
+  # Returns [year used, years requested, retry delays] with QCEW answered by `source`.
+  def fetch_with(source)
+    apis = OfflineApis.new(qcew: source)
+    _, year = silence_io { apis.stub { QCEWFetcher.fetch_state_multipliers } }
+    [year, apis.requests.map { |_, path| path[/\d{4}/].to_i }, apis.sleeps]
+  end
+
+  # Answers with each of `failures` in turn, then with real data.
+  def failing_first(*failures)
+    lambda do |_path|
+      failure = failures.shift
+      raise failure if failure.is_a?(Class)
+      failure || [200, OfflineApis.new.qcew_body]
+    end
+  end
+
+  def test_dropped_connection_is_retried_for_the_same_year
+    year, requested, = fetch_with(failing_first(Errno::ECONNRESET, Net::ReadTimeout))
+    assert_equal LAST_YEAR, year
+    assert_equal [LAST_YEAR] * 3, requested
+  end
+
+  def test_server_error_is_retried_for_the_same_year
+    year, requested, = fetch_with(failing_first([503, 'Service Unavailable']))
+    assert_equal LAST_YEAR, year
+    assert_equal [LAST_YEAR] * 2, requested
+  end
+
+  # BLS answers 404 until it publishes a year, about June of the next one.
+  def test_unpublished_year_goes_straight_to_the_year_before
+    year, requested, delays = fetch_with(failing_first([404, 'Not Found']))
+    assert_equal LAST_YEAR - 1, year
+    assert_equal [LAST_YEAR, LAST_YEAR - 1], requested
+    assert_empty delays
+  end
+
+  def test_gives_up_after_three_tries_for_each_year
+    year, requested, = fetch_with(->(_) { raise SocketError, 'down' })
+    assert_nil year
+    assert_equal [LAST_YEAR] * 3 + [LAST_YEAR - 1] * 3, requested
   end
 end
