@@ -145,6 +145,10 @@ class QCEWFetcher
   # Returns [multipliers_hash, year_used] where multipliers_hash maps
   # state codes to their wage ratio vs national (e.g., CA => 1.25).
   # US is always 1.0.
+  #
+  # Raises when the latest published year can't be fetched or is incomplete. A guessed or older
+  # ratio would shift incomes on the site; stopping keeps the published files as they are, and the
+  # next scheduled check runs the pipeline again.
   def self.fetch_state_multipliers
     year = Date.today.year - 1
 
@@ -153,23 +157,19 @@ class QCEWFetcher
       puts "  Trying QCEW data for #{target_year}..."
 
       csv_data = fetch_industry_data(target_year)
-      if csv_data
-        multipliers = parse_multipliers(csv_data, target_year)
-        if multipliers
-          puts "  ✓ Using QCEW #{target_year} data for state income multipliers"
-          return [multipliers, target_year]
-        end
-      end
+      next unless csv_data
+
+      multipliers = parse_multipliers(csv_data, target_year)
+      puts "  ✓ Using QCEW #{target_year} data for state income multipliers"
+      return [multipliers, target_year]
     end
 
-    puts "  ⚠️  QCEW data unavailable, using 1.0 multiplier for all states"
-    [default_multipliers, nil]
+    raise "QCEW has not published #{year} or #{year - 1}"
   end
 
   private
 
-  # Returns the year's CSV, or nil to use the year before. Retried first: a dropped connection
-  # would otherwise move every state to older multipliers for that run.
+  # Returns the year's CSV, or nil when BLS has not published that year yet.
   def self.fetch_industry_data(year)
     with_retry("QCEW data fetch (#{year})") do
       uri = URI("#{QCEW_BASE_URL}/#{year}/a/industry/10.csv")
@@ -179,13 +179,10 @@ class QCEWFetcher
       http.open_timeout = 30
       http.read_timeout = 60
       response = http.get(uri.request_uri)
-      next nil if response.code.to_i == 404 # not published yet, so trying again won't help
+      next nil if response.code.to_i == 404
       raise "QCEW error (HTTP #{response.code})" unless response.code.to_i == 200
-      response.body if response.body.length > 100
+      response.body
     end
-  rescue => e
-    puts "  ⚠️  QCEW fetch error: #{sanitize_for_log(e.message)}"
-    nil
   end
 
   def self.parse_multipliers(csv_data, year)
@@ -209,21 +206,16 @@ class QCEWFetcher
       end
     end
 
-    return nil unless national_wage && national_wage > 0
+    missing = STATE_FIPS.keys - state_wages.keys
+    missing.delete('US') if national_wage
+    raise "QCEW #{year} is incomplete: no wage for #{missing.join(', ')}" if missing.any?
 
     multipliers = { 'US' => {value: 1.0, source: "qcew_#{year}"} }
     state_wages.each do |code, wage|
       multipliers[code] = {value: (wage / national_wage).round(4), source: "qcew_#{year}"}
     end
 
-    # Fill any missing states with 1.0
-    STATE_FIPS.each_key { |code| multipliers[code] ||= {value: 1.0, source: 'fallback_missing'} }
-
     multipliers
-  end
-
-  def self.default_multipliers
-    STATE_FIPS.each_key.with_object({}) { |code, h| h[code] = {value: 1.0, source: 'fallback_unavailable'} }
   end
 end
 
@@ -776,7 +768,7 @@ class WeeklyCaseShiller
 
     failed_states = []
     states_to_generate.each do |state_code|
-      entry = income_multipliers[state_code] || {value: 1.0, source: 'fallback_unavailable'}
+      entry = income_multipliers.fetch(state_code)
       multiplier = entry[:value]
       multiplier_source = entry[:source]
       begin
@@ -944,7 +936,7 @@ class WeeklyCaseShiller
           qcew_income_multiplier: income_multiplier,
           qcew_year: qcew_year,
           qcew_multiplier_source: multiplier_source
-        }.compact, # no qcew_year on a fallback run: the schema takes an integer or nothing
+        },
         methodology: {
           loan_term_months: LOAN_TERM_MONTHS,
           household_multiplier: HOUSEHOLD_MULTIPLIER,

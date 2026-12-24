@@ -2,8 +2,8 @@ require_relative 'test_helper'
 require_relative 'offline_apis'
 require 'stringio'
 
-# Covers QCEWFetcher.parse_multipliers - the pure CSV -> multipliers transform - and which fetch
-# failures are retried before an older year is used.
+# Covers QCEWFetcher.parse_multipliers - the pure CSV -> multipliers transform - and what happens
+# when the data can't be fetched. A multiplier is never guessed: the run stops instead.
 class QCEWFetcherTest < Minitest::Test
   def silence_io
     original_stdout = $stdout
@@ -13,74 +13,41 @@ class QCEWFetcherTest < Minitest::Test
     $stdout = original_stdout
   end
 
-  # own_code 5 = private sector; area_fips US000 = national, 06000 = CA, 48000 = TX.
-  def sample_csv
-    <<~CSV
-      own_code,area_fips,annual_avg_wkly_wage
-      5,US000,1000
-      5,06000,1250
-      5,48000,800
-      1,US000,9999
-    CSV
+  # Every area at 1000 a week except the given ones; nil leaves the area out. own_code 5 = private
+  # sector, 1 = federal government.
+  def csv_with(wages = {})
+    all = STATE_FIPS.keys.to_h { |code| [code, 1000] }.merge(wages).compact
+    ['own_code,area_fips,annual_avg_wkly_wage', *all.map { |code, wage| "5,#{STATE_FIPS[code]},#{wage}" }, '1,US000,9999'].join("\n")
+  end
+
+  def parse(csv)
+    silence_io { QCEWFetcher.parse_multipliers(csv, 2024) }
   end
 
   def test_computes_state_to_national_ratios
-    result = silence_io { QCEWFetcher.parse_multipliers(sample_csv, 2024) }
-    refute_nil result
+    result = parse(csv_with('CA' => 1250, 'TX' => 800))
 
-    assert_equal 1.0, result['US'][:value]
-    assert_equal 'qcew_2024', result['US'][:source]
-
-    assert_in_delta 1.25, result['CA'][:value]
-    assert_equal 'qcew_2024', result['CA'][:source]
-
-    assert_in_delta 0.8, result['TX'][:value]
-    assert_equal 'qcew_2024', result['TX'][:source]
+    assert_equal({ value: 1.0, source: 'qcew_2024' }, result['US'])
+    assert_equal({ value: 1.25, source: 'qcew_2024' }, result['CA'])
+    assert_equal({ value: 0.8, source: 'qcew_2024' }, result['TX'])
   end
 
   def test_ignores_non_private_sector_rows
     # The own_code 1 row for US000 (wage 9999) must not become the national base;
     # otherwise CA's ratio would be 1250/9999, not 1250/1000.
-    result = silence_io { QCEWFetcher.parse_multipliers(sample_csv, 2024) }
-    assert_in_delta 1.25, result['CA'][:value]
-  end
-
-  def test_missing_states_fall_back_to_one_with_marker
-    result = silence_io { QCEWFetcher.parse_multipliers(sample_csv, 2024) }
-    # NY is absent from the CSV -> filled with 1.0 / fallback_missing.
-    assert_equal 1.0, result['NY'][:value]
-    assert_equal 'fallback_missing', result['NY'][:source]
+    assert_equal 1.25, parse(csv_with('CA' => 1250))['CA'][:value]
   end
 
   def test_returns_a_multiplier_for_every_known_state
-    result = silence_io { QCEWFetcher.parse_multipliers(sample_csv, 2024) }
-    STATE_FIPS.each_key do |code|
-      assert result.key?(code), "expected multiplier for #{code}"
+    assert_equal STATE_FIPS.keys.sort, parse(csv_with).keys.sort
+  end
+
+  def test_raises_when_an_area_has_no_usable_wage
+    [{ 'NY' => nil }, { 'NY' => 'N/A' }, { 'NY' => 0 }].each do |wages|
+      error = assert_raises(RuntimeError, wages.inspect) { parse(csv_with(wages)) }
+      assert_match(/no wage for NY$/, error.message)
     end
-  end
-
-  def test_returns_nil_when_no_national_wage
-    csv = "own_code,area_fips,annual_avg_wkly_wage\n5,06000,1250\n"
-    assert_nil silence_io { QCEWFetcher.parse_multipliers(csv, 2024) }
-  end
-
-  def test_skips_rows_with_unparseable_wage
-    csv = <<~CSV
-      own_code,area_fips,annual_avg_wkly_wage
-      5,US000,1000
-      5,06000,N/A
-    CSV
-    result = silence_io { QCEWFetcher.parse_multipliers(csv, 2024) }
-    # CA wage was unparseable -> CA falls back to 1.0/fallback_missing rather than crashing.
-    assert_equal 1.0, result['CA'][:value]
-    assert_equal 'fallback_missing', result['CA'][:source]
-  end
-
-  def test_default_multipliers_marks_every_state_unavailable
-    result = QCEWFetcher.default_multipliers
-    assert_equal 1.0, result['CA'][:value]
-    assert_equal 'fallback_unavailable', result['CA'][:source]
-    STATE_FIPS.each_key { |code| assert result.key?(code) }
+    assert_match(/no wage for US$/, assert_raises(RuntimeError) { parse(csv_with('US' => nil)) }.message)
   end
 
   # ---- fetching ----------------------------------------------------------------
@@ -123,9 +90,15 @@ class QCEWFetcherTest < Minitest::Test
     assert_empty delays
   end
 
-  def test_gives_up_after_three_tries_for_each_year
-    year, requested, = fetch_with(->(_) { raise SocketError, 'down' })
-    assert_nil year
-    assert_equal [LAST_YEAR] * 3 + [LAST_YEAR - 1] * 3, requested
+  # The older year would shift every state's income, so it is not a substitute for a failed request.
+  def test_stops_after_three_failed_tries_instead_of_using_the_older_year
+    apis = OfflineApis.new(qcew: ->(_) { raise SocketError, 'down' })
+    assert_raises(SocketError) { silence_io { apis.stub { QCEWFetcher.fetch_state_multipliers } } }
+    assert_equal [LAST_YEAR] * 3, apis.requests.map { |_, path| path[/\d{4}/].to_i }
+  end
+
+  def test_stops_when_neither_year_is_published
+    error = assert_raises(RuntimeError) { fetch_with(->(_) { [404, 'Not Found'] }) }
+    assert_includes error.message, "#{LAST_YEAR} or #{LAST_YEAR - 1}"
   end
 end

@@ -54,15 +54,17 @@ class PipelineRunTest < Minitest::Test
     end
   end
 
-  # The schema accepts only an integer year, so a null here made CI reject the whole update.
-  def test_run_with_no_qcew_data_omits_the_year_and_flags_the_fallback
+  # The published numbers stay as they are. Their generated_at is still the old one, so
+  # upstream_check.rb starts the run again at the next scheduled check.
+  def test_run_without_qcew_data_stops_and_leaves_the_published_files_alone
     in_new_directory do
-      run_pipeline(apis: OfflineApis.new(qcew: ->(_) { [404, 'Not Found'] }))
-      sources = read_json('data/CA.json').dig('metadata', 'data_sources')
+      run_pipeline
+      published = Dir.glob('**/*').select { |path| File.file?(path) }.to_h { |path| [path, File.read(path)] }
 
-      refute sources.key?('qcew_year'), "qcew_year is #{sources['qcew_year'].inspect}"
-      assert_equal 'fallback_unavailable', sources['qcew_multiplier_source']
-      assert_equal 1.0, sources['qcew_income_multiplier']
+      [->(_) { raise SocketError, 'down' }, ->(_) { [404, 'Not Found'] }, ->(_) { [200, 'own_code,area_fips'] }].each do |qcew|
+        assert_raises(SocketError, RuntimeError) { run_pipeline(apis: OfflineApis.new(qcew: qcew)) }
+        assert_equal published, Dir.glob('**/*').select { |path| File.file?(path) }.to_h { |path| [path, File.read(path)] }
+      end
     end
   end
 
