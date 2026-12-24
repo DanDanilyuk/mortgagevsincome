@@ -86,4 +86,28 @@ class HomePriceEnhancerTest < Minitest::Test
         "expected 0.0% growth when 6-months-ago anchor is invalid, got #{row['monthly_growth_rate']}"
     end
   end
+
+  # Prices rise 3% a month through the 2026-08-01 release; the weeks run on past it.
+  def rows_around_the_last_release
+    monthly = (1..8).map { |m| obs("2026-0#{m}-01", (300_000 * 1.03**(m - 1)).round(2)) }
+    thursdays = thursdays_between(Date.new(2026, 7, 2), Date.new(2026, 9, 24))
+    silence_io { HomePriceEnhancer.match_thursday_dates(monthly, thursdays) }
+  end
+
+  def test_weeks_after_the_last_release_are_estimated_not_interpolated
+    estimated, before = rows_around_the_last_release.partition { |r| r['price_estimated'] }
+
+    assert_equal '2026-08-06', estimated.first['date'], 'the first week after the 2026-08-01 release'
+    assert_equal '2026-07-30', before.last['date']
+    assert estimated.all? { |r| r['estimated'] && !r['interpolated'] }
+  end
+
+  # The rest of the release month used to stay flat, then take the whole month's growth in one week.
+  def test_price_keeps_its_pace_past_the_last_release
+    prices = rows_around_the_last_release.last(8).map { |r| r['value'].to_f }
+    weekly_growth = prices.each_cons(2).map { |a, b| (b / a - 1) * 100 }
+
+    # 3% a month is about 0.69% a week.
+    weekly_growth.each { |g| assert_in_delta 0.69, g, 0.05, "weekly steps: #{weekly_growth.map { |x| x.round(2) }}" }
+  end
 end

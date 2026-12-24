@@ -533,8 +533,8 @@ class HomePriceEnhancer
           'estimated' => false,
           'observed' => true
         }
-      elsif thursday <= last_actual_end
-        # Use Hermite interpolation for smooth curves
+      elsif thursday <= control_dates.last
+        # Between two releases: Hermite interpolation for smooth curves
         interpolated_value = DailyEstimator.hermite_interpolate(
           control_values,
           control_dates,
@@ -555,7 +555,8 @@ class HomePriceEnhancer
           'interpolated' => true
         }
       else
-        # Estimate future values using trend only
+        # Past the last release: project the recent trend from it. Starting any later (this used
+        # to wait for the next month) holds the price flat, then adds the missed growth in one step.
         estimated_value = DailyEstimator.estimate_price_with_trend(
           last_actual_value,
           last_actual_date,
