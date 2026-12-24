@@ -1036,6 +1036,9 @@ const state = {
         // Says why the popup is empty instead of leaving a blank sliver. Not selectable: the
         // arrows and Enter work off `filtered`, and commit() ignores a row with no data-code.
         : '<li class="state-combobox-empty" role="option" aria-disabled="true">No matching state</li>';
+      // New rows keep the old scroll position, which hid the best matches above the fold.
+      // (openList then centres the current state when the popup opens.)
+      list.scrollTop = 0;
       activeIdx = -1;
       input.removeAttribute('aria-activedescendant');
     };
