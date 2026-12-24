@@ -31,6 +31,7 @@ import { qualityLabel, estimationBadge, estimatedRegionSpan } from './modules/qu
 import { viewVisibility, viewAfterLegendToggle } from './modules/view.js';
 import { filterStates, stepOptionIndex } from './modules/stateSearch.js';
 import { rankIntensities } from './modules/ranking.js';
+import { isChartPan } from './modules/chartInput.js';
 
 const DEFAULT_TITLE = document.title;
 const isEmbed = new URLSearchParams(window.location.search).get('embed') === '1';
@@ -635,6 +636,7 @@ const state = {
               enabled: true,
               mode: 'x',
               threshold: 10,
+              onPanStart: ({ event }) => isChartPan(event),
               onPanComplete: handleManualZoom,
             },
             limits: { x: { min: 'original', max: 'original' } },
@@ -679,7 +681,15 @@ const state = {
     // stops a phone user from scrolling the page while their finger is on the chart. pan-y hands
     // vertical swipes back to the browser; horizontal drags and pinches still reach Hammer.
     // Hammer only writes this once, at plugin start.
-    state.chartInstance.canvas.style.touchAction = 'pan-y';
+    const { canvas } = state.chartInstance;
+    canvas.style.touchAction = 'pan-y';
+    // The browser cancels the pointer when it takes a swipe over, and system gestures do too. The
+    // zoom plugin only ends a pan on Hammer's `panend`, so a cancelled pan left it "panning" and
+    // deaf to every later tap. Replaying the cancel as a pointerup ends the pan normally.
+    canvas.addEventListener('pointercancel', e => {
+      e.stopPropagation();
+      canvas.dispatchEvent(new PointerEvent('pointerup', e));
+    });
     applyResponsiveChartOptions(state.chartInstance, state.chartInstance.width);
 
     const chartContainer = dom.chartContainer;

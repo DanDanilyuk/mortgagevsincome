@@ -20,6 +20,7 @@ const SHELL_ASSETS = [
   '/',
   '/styles.css',
   '/app.js',
+  '/modules/chartInput.js',
   '/modules/constants.js',
   '/modules/deltas.js',
   '/modules/events.js',
