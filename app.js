@@ -1170,6 +1170,9 @@ const state = {
     if (showingTable) {
       dom.dataTableWrapper.hidden = true;
       dom.chartContainer.hidden = false;
+      // Any update made in table view placed the markers with the hidden canvas's offset of 0.
+      // Chart.js only redraws by itself if the canvas size changed.
+      state.chartInstance.draw();
       dom.btnToggleTable.setAttribute('aria-pressed', 'false');
       dom.btnToggleTableLabel.textContent = 'View as Table';
     } else {
