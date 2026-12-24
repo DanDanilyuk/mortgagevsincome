@@ -2,17 +2,6 @@
   "single_costs": [
     {
       "type": "single",
-      "date": "2016-12-22",
-      "total_cost": 298897,
-      "single_income": 43696,
-      "cost_to_income": "6.84",
-      "home_price": 167775,
-      "mortgage_rate": "4.30",
-      "observed": true,
-      "cpi": 242.637
-    },
-    {
-      "type": "single",
       "date": "2016-12-29",
       "total_cost": 300633,
       "single_income": 43720,
@@ -5668,16 +5657,16 @@
     {
       "type": "single",
       "date": "2026-11-05",
-      "total_cost": 689941,
+      "total_cost": 690046,
       "single_income": 64095,
-      "cost_to_income": "10.76",
-      "home_price": 282906,
+      "cost_to_income": "10.77",
+      "home_price": 282948,
       "mortgage_rate": "7.18",
       "observed": false,
       "cpi": 337.196,
       "estimated": true,
       "estimation_details": {
-        "price_estimated": false,
+        "price_estimated": true,
         "rate_estimated": false,
         "income_estimated": true
       }
@@ -5685,16 +5674,16 @@
     {
       "type": "single",
       "date": "2026-11-12",
-      "total_cost": 685125,
+      "total_cost": 685411,
       "single_income": 64127,
-      "cost_to_income": "10.68",
-      "home_price": 282906,
+      "cost_to_income": "10.69",
+      "home_price": 283024,
       "mortgage_rate": "7.11",
       "observed": false,
       "cpi": 337.196,
       "estimated": true,
       "estimation_details": {
-        "price_estimated": false,
+        "price_estimated": true,
         "rate_estimated": false,
         "income_estimated": true
       }
@@ -5702,16 +5691,16 @@
     {
       "type": "single",
       "date": "2026-11-19",
-      "total_cost": 696844,
+      "total_cost": 697319,
       "single_income": 64158,
-      "cost_to_income": "10.86",
-      "home_price": 282906,
+      "cost_to_income": "10.87",
+      "home_price": 283099,
       "mortgage_rate": "7.28",
       "observed": false,
       "cpi": 337.196,
       "estimated": true,
       "estimation_details": {
-        "price_estimated": false,
+        "price_estimated": true,
         "rate_estimated": false,
         "income_estimated": true
       }
@@ -5719,16 +5708,16 @@
     {
       "type": "single",
       "date": "2026-11-25",
-      "total_cost": 692009,
+      "total_cost": 692639,
       "single_income": 64185,
-      "cost_to_income": "10.78",
-      "home_price": 282906,
+      "cost_to_income": "10.79",
+      "home_price": 283163,
       "mortgage_rate": "7.21",
       "observed": false,
       "cpi": 337.196,
       "estimated": true,
       "estimation_details": {
-        "price_estimated": false,
+        "price_estimated": true,
         "rate_estimated": false,
         "income_estimated": true
       }
@@ -5786,17 +5775,6 @@
     }
   ],
   "household_costs": [
-    {
-      "type": "household",
-      "date": "2016-12-22",
-      "total_cost": 298897,
-      "household_income": 61175,
-      "cost_to_income": "4.89",
-      "home_price": 167775,
-      "mortgage_rate": "4.30",
-      "observed": true,
-      "cpi": 242.637
-    },
     {
       "type": "household",
       "date": "2016-12-29",
@@ -11454,16 +11432,16 @@
     {
       "type": "household",
       "date": "2026-11-05",
-      "total_cost": 689941,
+      "total_cost": 690046,
       "household_income": 89733,
       "cost_to_income": "7.69",
-      "home_price": 282906,
+      "home_price": 282948,
       "mortgage_rate": "7.18",
       "observed": false,
       "cpi": 337.196,
       "estimated": true,
       "estimation_details": {
-        "price_estimated": false,
+        "price_estimated": true,
         "rate_estimated": false,
         "income_estimated": true
       }
@@ -11471,16 +11449,16 @@
     {
       "type": "household",
       "date": "2026-11-12",
-      "total_cost": 685125,
+      "total_cost": 685411,
       "household_income": 89777,
       "cost_to_income": "7.63",
-      "home_price": 282906,
+      "home_price": 283024,
       "mortgage_rate": "7.11",
       "observed": false,
       "cpi": 337.196,
       "estimated": true,
       "estimation_details": {
-        "price_estimated": false,
+        "price_estimated": true,
         "rate_estimated": false,
         "income_estimated": true
       }
@@ -11488,16 +11466,16 @@
     {
       "type": "household",
       "date": "2026-11-19",
-      "total_cost": 696844,
+      "total_cost": 697319,
       "household_income": 89821,
       "cost_to_income": "7.76",
-      "home_price": 282906,
+      "home_price": 283099,
       "mortgage_rate": "7.28",
       "observed": false,
       "cpi": 337.196,
       "estimated": true,
       "estimation_details": {
-        "price_estimated": false,
+        "price_estimated": true,
         "rate_estimated": false,
         "income_estimated": true
       }
@@ -11505,16 +11483,16 @@
     {
       "type": "household",
       "date": "2026-11-25",
-      "total_cost": 692009,
+      "total_cost": 692639,
       "household_income": 89859,
-      "cost_to_income": "7.70",
-      "home_price": 282906,
+      "cost_to_income": "7.71",
+      "home_price": 283163,
       "mortgage_rate": "7.21",
       "observed": false,
       "cpi": 337.196,
       "estimated": true,
       "estimation_details": {
-        "price_estimated": false,
+        "price_estimated": true,
         "rate_estimated": false,
         "income_estimated": true
       }
@@ -11572,26 +11550,26 @@
     }
   ],
   "metadata": {
-    "generated_at": "2026-12-17T14:16:16-05:00",
+    "generated_at": "2026-12-24T02:11:00-05:00",
     "state": "PA",
     "state_name": "Pennsylvania",
     "frequency": "weekly_thursday_aligned",
     "date_range": {
-      "start": "2016-12-22",
+      "start": "2016-12-29",
       "end": "2026-12-17",
       "last_actual_home_price": "2026-11-01",
       "last_actual_income": "2026-11-01"
     },
     "counts": {
-      "total": 522,
-      "actual": 515,
+      "total": 521,
+      "actual": 514,
       "estimated": 7,
       "income_estimated": 7
     },
     "series_quality": {
-      "observed": 120,
-      "interpolated": 399,
-      "extrapolated": 3
+      "observed": 119,
+      "interpolated": 395,
+      "extrapolated": 7
     },
     "data_sources": {
       "bls_series": "CES0500000011",
