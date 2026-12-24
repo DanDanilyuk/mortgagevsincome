@@ -43,13 +43,16 @@ const CDN_ASSETS = [
   'https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js',
 ];
 
+// All or nothing: if one file fails, the install fails. The browser then keeps the running worker
+// with its complete cache and tries again on a later visit. Accepting a partial copy would let
+// `activate` delete the complete one. The CDN files count too: without Chart.js the page can only
+// show an error.
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(cache =>
-      // Settled independently: a CDN hiccup shouldn't throw away the local shell, or vice versa.
-      Promise.allSettled([
-        cache.addAll(SHELL_ASSETS.map(u => new Request(u, { cache: 'reload' }))),
-        cache.addAll(CDN_ASSETS),
+      cache.addAll([
+        ...SHELL_ASSETS.map(u => new Request(u, { cache: 'reload' })),
+        ...CDN_ASSETS,
       ]),
     ),
   );
