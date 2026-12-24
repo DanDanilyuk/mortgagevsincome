@@ -31,7 +31,7 @@ import { qualityLabel, estimationBadge, estimatedRegionSpan } from './modules/qu
 import { viewVisibility, viewAfterLegendToggle } from './modules/view.js';
 import { filterStates, bestMatch, stepOptionIndex } from './modules/stateSearch.js';
 import { rankIntensities } from './modules/ranking.js';
-import { isChartPan } from './modules/chartInput.js';
+import { isChartPan, pointIndexForKey } from './modules/chartInput.js';
 
 const DEFAULT_TITLE = document.title;
 const isEmbed = new URLSearchParams(window.location.search).get('embed') === '1';
@@ -1667,12 +1667,8 @@ const state = {
     dom.chartContainer.addEventListener('keydown', e => {
       if (!state.chartInstance || !state.chartData) return;
       const last = state.chartData.single_costs.length - 1;
-      let next = state.activePointIndex;
-      if (e.key === 'ArrowRight') next = Math.min(last, next + 1);
-      else if (e.key === 'ArrowLeft') next = Math.max(0, next - 1);
-      else if (e.key === 'Home') next = 0;
-      else if (e.key === 'End') next = last;
-      else return;
+      const next = pointIndexForKey(e, state.activePointIndex, last);
+      if (next === null) return;
       e.preventDefault();
       if (next === state.activePointIndex) return;
       state.activePointIndex = next;
