@@ -377,6 +377,12 @@ h1 .header-accent {
   font-weight: 500;
 }
 
+/* A failed state switch in an embed: one line above the content, not a full-height message. */
+.loading.is-compact,
+.is-compact .error-message {
+  padding: 0 0 8px;
+}
+
 /* --- Info Cards --- */
 .info-grid {
   display: grid;

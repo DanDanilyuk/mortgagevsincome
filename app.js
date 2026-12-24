@@ -1262,10 +1262,12 @@ const state = {
     const wrapper = document.createElement('span');
     wrapper.append(`${message} `);
     wrapper.appendChild(buildRetryButton(retry));
-    if (isSwitch) {
+    if (isSwitch && !isEmbed) {
       dom.updateInfo.replaceChildren(wrapper);
     } else {
       const lm = document.getElementById('loadingMessage');
+      // Embeds have no header, so a failed switch is reported here, above the chart still showing.
+      lm.classList.toggle('is-compact', isSwitch);
       const errorDiv = document.createElement('div');
       errorDiv.className = 'error-message';
       errorDiv.appendChild(wrapper);
