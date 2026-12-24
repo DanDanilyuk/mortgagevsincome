@@ -1428,11 +1428,9 @@ const state = {
         initChart();
       }
       syncUrlParams();
-      // A Retry loads a state the select no longer shows: the failed load put it back.
+      // Reset Filters and Retry load a state without touching the pickers first, so set both here.
+      // Not the combobox while it has focus: the visitor may already be typing the next state.
       setSelectedState(stateCode);
-      // Programmatic switches (Reset Filters, the ranking grid) set the native select without the
-      // combobox seeing it, so mirror the committed state into the desktop picker here. Not while
-      // it has focus: the visitor may already be typing the next state.
       if (document.activeElement !== dom.comboInput) resetComboboxText();
       // Sync the ranking-grid ring now that state.currentState holds the committed state.
       if (highlightStateGrid) highlightStateGrid();
