@@ -1,464 +1,464 @@
 {
-  "generated_at": "2026-12-24T20:12:50Z",
+  "generated_at": "2026-12-31T21:01:59Z",
   "states": [
     {
       "state": "AK",
       "state_name": "Alaska",
-      "date": "2026-12-24",
-      "latest_ratio_single": 14.73,
-      "latest_ratio_household": 10.52,
-      "latest_home_price": 391621,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 14.79,
+      "latest_ratio_household": 10.56,
+      "latest_home_price": 391806,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "AL",
       "state_name": "Alabama",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.5,
-      "latest_ratio_household": 7.5,
-      "latest_home_price": 236567,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.54,
+      "latest_ratio_household": 7.53,
+      "latest_home_price": 236556,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "AR",
       "state_name": "Arkansas",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.09,
-      "latest_ratio_household": 7.21,
-      "latest_home_price": 219818,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.12,
+      "latest_ratio_household": 7.23,
+      "latest_home_price": 219781,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "AZ",
       "state_name": "Arizona",
-      "date": "2026-12-24",
-      "latest_ratio_single": 15.92,
-      "latest_ratio_household": 11.37,
-      "latest_home_price": 409693,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 15.97,
+      "latest_ratio_household": 11.4,
+      "latest_home_price": 409550,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "CA",
       "state_name": "California",
-      "date": "2026-12-24",
-      "latest_ratio_single": 22.02,
-      "latest_ratio_household": 15.73,
-      "latest_home_price": 756829,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 22.11,
+      "latest_ratio_household": 15.79,
+      "latest_home_price": 757003,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "CO",
       "state_name": "Colorado",
-      "date": "2026-12-24",
-      "latest_ratio_single": 17.15,
-      "latest_ratio_household": 12.25,
-      "latest_home_price": 518485,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 17.21,
+      "latest_ratio_household": 12.29,
+      "latest_home_price": 518462,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "CT",
       "state_name": "Connecticut",
-      "date": "2026-12-24",
-      "latest_ratio_single": 13.57,
-      "latest_ratio_household": 9.69,
-      "latest_home_price": 443861,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 13.63,
+      "latest_ratio_household": 9.73,
+      "latest_home_price": 444229,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "DC",
       "state_name": "District of Columbia",
-      "date": "2026-12-24",
-      "latest_ratio_single": 12.74,
-      "latest_ratio_household": 9.1,
-      "latest_home_price": 557826,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 12.78,
+      "latest_ratio_household": 9.13,
+      "latest_home_price": 557818,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "DE",
       "state_name": "Delaware",
-      "date": "2026-12-24",
-      "latest_ratio_single": 14.97,
-      "latest_ratio_household": 10.69,
-      "latest_home_price": 401339,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 15.03,
+      "latest_ratio_household": 10.73,
+      "latest_home_price": 401414,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "FL",
       "state_name": "Florida",
-      "date": "2026-12-24",
-      "latest_ratio_single": 14.48,
-      "latest_ratio_household": 10.34,
-      "latest_home_price": 372252,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 14.53,
+      "latest_ratio_household": 10.38,
+      "latest_home_price": 372291,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "GA",
       "state_name": "Georgia",
-      "date": "2026-12-24",
-      "latest_ratio_single": 12.33,
-      "latest_ratio_household": 8.81,
-      "latest_home_price": 323318,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 12.37,
+      "latest_ratio_household": 8.84,
+      "latest_home_price": 323249,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "HI",
       "state_name": "Hawaii",
-      "date": "2026-12-24",
-      "latest_ratio_single": 34.77,
-      "latest_ratio_household": 24.83,
-      "latest_home_price": 831683,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 34.9,
+      "latest_ratio_household": 24.93,
+      "latest_home_price": 832042,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "IA",
       "state_name": "Iowa",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.3,
-      "latest_ratio_household": 7.36,
-      "latest_home_price": 232054,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.34,
+      "latest_ratio_household": 7.39,
+      "latest_home_price": 232097,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "ID",
       "state_name": "Idaho",
-      "date": "2026-12-24",
-      "latest_ratio_single": 21.07,
-      "latest_ratio_household": 15.05,
-      "latest_home_price": 471028,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 21.15,
+      "latest_ratio_household": 15.11,
+      "latest_home_price": 471348,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "IL",
       "state_name": "Illinois",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.29,
-      "latest_ratio_household": 7.35,
-      "latest_home_price": 295266,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.34,
+      "latest_ratio_household": 7.39,
+      "latest_home_price": 295546,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "IN",
       "state_name": "Indiana",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.93,
-      "latest_ratio_household": 7.81,
-      "latest_home_price": 254153,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.97,
+      "latest_ratio_household": 7.83,
+      "latest_home_price": 254226,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "KS",
       "state_name": "Kansas",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.66,
-      "latest_ratio_household": 7.61,
-      "latest_home_price": 243950,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.7,
+      "latest_ratio_household": 7.64,
+      "latest_home_price": 244051,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "KY",
       "state_name": "Kentucky",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.23,
-      "latest_ratio_household": 7.3,
-      "latest_home_price": 226384,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.26,
+      "latest_ratio_household": 7.33,
+      "latest_home_price": 226322,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "LA",
       "state_name": "Louisiana",
-      "date": "2026-12-24",
-      "latest_ratio_single": 9.37,
-      "latest_ratio_household": 6.69,
-      "latest_home_price": 210612,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 9.4,
+      "latest_ratio_household": 6.71,
+      "latest_home_price": 210572,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "MA",
       "state_name": "Massachusetts",
-      "date": "2026-12-24",
-      "latest_ratio_single": 17.97,
-      "latest_ratio_household": 12.83,
-      "latest_home_price": 647114,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 18.03,
+      "latest_ratio_household": 12.88,
+      "latest_home_price": 647298,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "MD",
       "state_name": "Maryland",
-      "date": "2026-12-24",
-      "latest_ratio_single": 14.99,
-      "latest_ratio_household": 10.71,
-      "latest_home_price": 417012,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 15.04,
+      "latest_ratio_household": 10.74,
+      "latest_home_price": 416882,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "ME",
       "state_name": "Maine",
-      "date": "2026-12-24",
-      "latest_ratio_single": 17.18,
-      "latest_ratio_household": 12.27,
-      "latest_home_price": 400841,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 17.24,
+      "latest_ratio_household": 12.31,
+      "latest_home_price": 400742,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "MI",
       "state_name": "Michigan",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.32,
-      "latest_ratio_household": 7.37,
-      "latest_home_price": 258422,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.36,
+      "latest_ratio_household": 7.4,
+      "latest_home_price": 258461,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "MN",
       "state_name": "Minnesota",
-      "date": "2026-12-24",
-      "latest_ratio_single": 12.48,
-      "latest_ratio_household": 8.92,
-      "latest_home_price": 341974,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 12.53,
+      "latest_ratio_household": 8.95,
+      "latest_home_price": 342051,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "MO",
       "state_name": "Missouri",
-      "date": "2026-12-24",
-      "latest_ratio_single": 11.03,
-      "latest_ratio_household": 7.88,
-      "latest_home_price": 262544,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 11.08,
+      "latest_ratio_household": 7.91,
+      "latest_home_price": 262660,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "MS",
       "state_name": "Mississippi",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.3,
-      "latest_ratio_household": 7.35,
-      "latest_home_price": 191603,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.33,
+      "latest_ratio_household": 7.38,
+      "latest_home_price": 191490,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "MT",
       "state_name": "Montana",
-      "date": "2026-12-24",
-      "latest_ratio_single": 20.8,
-      "latest_ratio_household": 14.85,
-      "latest_home_price": 459643,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 20.87,
+      "latest_ratio_household": 14.91,
+      "latest_home_price": 459669,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "NC",
       "state_name": "North Carolina",
-      "date": "2026-12-24",
-      "latest_ratio_single": 12.77,
-      "latest_ratio_household": 9.12,
-      "latest_home_price": 325899,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 12.81,
+      "latest_ratio_household": 9.15,
+      "latest_home_price": 325769,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "ND",
       "state_name": "North Dakota",
-      "date": "2026-12-24",
-      "latest_ratio_single": 11.68,
-      "latest_ratio_household": 8.34,
-      "latest_home_price": 285031,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 11.73,
+      "latest_ratio_household": 8.38,
+      "latest_home_price": 285113,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "NE",
       "state_name": "Nebraska",
-      "date": "2026-12-24",
-      "latest_ratio_single": 12.32,
-      "latest_ratio_household": 8.8,
-      "latest_home_price": 274342,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 12.37,
+      "latest_ratio_household": 8.84,
+      "latest_home_price": 274454,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "NH",
       "state_name": "New Hampshire",
-      "date": "2026-12-24",
-      "latest_ratio_single": 17.24,
-      "latest_ratio_household": 12.31,
-      "latest_home_price": 503205,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 17.3,
+      "latest_ratio_household": 12.36,
+      "latest_home_price": 503454,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "NJ",
       "state_name": "New Jersey",
-      "date": "2026-12-24",
-      "latest_ratio_single": 18.62,
-      "latest_ratio_household": 13.3,
-      "latest_home_price": 571007,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 18.69,
+      "latest_ratio_household": 13.35,
+      "latest_home_price": 571280,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "NM",
       "state_name": "New Mexico",
-      "date": "2026-12-24",
-      "latest_ratio_single": 14.46,
-      "latest_ratio_household": 10.33,
-      "latest_home_price": 311774,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 14.51,
+      "latest_ratio_household": 10.36,
+      "latest_home_price": 311743,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "NV",
       "state_name": "Nevada",
-      "date": "2026-12-24",
-      "latest_ratio_single": 17.87,
-      "latest_ratio_household": 12.77,
-      "latest_home_price": 432470,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 17.93,
+      "latest_ratio_household": 12.81,
+      "latest_home_price": 432339,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "NY",
       "state_name": "New York",
-      "date": "2026-12-24",
-      "latest_ratio_single": 14.61,
-      "latest_ratio_household": 10.44,
-      "latest_home_price": 521420,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 14.67,
+      "latest_ratio_household": 10.48,
+      "latest_home_price": 521821,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "OH",
       "state_name": "Ohio",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.12,
-      "latest_ratio_household": 7.23,
-      "latest_home_price": 242969,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.16,
+      "latest_ratio_household": 7.26,
+      "latest_home_price": 243054,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "OK",
       "state_name": "Oklahoma",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.13,
-      "latest_ratio_household": 7.24,
-      "latest_home_price": 218005,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.17,
+      "latest_ratio_household": 7.26,
+      "latest_home_price": 218003,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "OR",
       "state_name": "Oregon",
-      "date": "2026-12-24",
-      "latest_ratio_single": 18.98,
-      "latest_ratio_household": 13.56,
-      "latest_home_price": 482624,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 19.05,
+      "latest_ratio_household": 13.6,
+      "latest_home_price": 482617,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "PA",
       "state_name": "Pennsylvania",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.78,
-      "latest_ratio_household": 7.7,
-      "latest_home_price": 283475,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.82,
+      "latest_ratio_household": 7.73,
+      "latest_home_price": 283550,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "RI",
       "state_name": "Rhode Island",
-      "date": "2026-12-24",
-      "latest_ratio_single": 20.53,
-      "latest_ratio_household": 14.66,
-      "latest_home_price": 503507,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 20.61,
+      "latest_ratio_household": 14.72,
+      "latest_home_price": 503877,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "SC",
       "state_name": "South Carolina",
-      "date": "2026-12-24",
-      "latest_ratio_single": 13.37,
-      "latest_ratio_household": 9.55,
-      "latest_home_price": 299815,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 13.41,
+      "latest_ratio_household": 9.58,
+      "latest_home_price": 299733,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "SD",
       "state_name": "South Dakota",
-      "date": "2026-12-24",
-      "latest_ratio_single": 14.44,
-      "latest_ratio_household": 10.32,
-      "latest_home_price": 311757,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 14.49,
+      "latest_ratio_household": 10.35,
+      "latest_home_price": 311732,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "TN",
       "state_name": "Tennessee",
-      "date": "2026-12-24",
-      "latest_ratio_single": 13.04,
-      "latest_ratio_household": 9.32,
-      "latest_home_price": 326356,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 13.08,
+      "latest_ratio_household": 9.35,
+      "latest_home_price": 326271,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "TX",
       "state_name": "Texas",
-      "date": "2026-12-24",
-      "latest_ratio_single": 10.37,
-      "latest_ratio_household": 7.41,
-      "latest_home_price": 291210,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 10.41,
+      "latest_ratio_household": 7.43,
+      "latest_home_price": 291120,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "UT",
       "state_name": "Utah",
-      "date": "2026-12-24",
-      "latest_ratio_single": 21.16,
-      "latest_ratio_household": 15.11,
-      "latest_home_price": 522036,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 21.23,
+      "latest_ratio_household": 15.17,
+      "latest_home_price": 522072,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "VA",
       "state_name": "Virginia",
-      "date": "2026-12-24",
-      "latest_ratio_single": 14.38,
-      "latest_ratio_household": 10.27,
-      "latest_home_price": 407759,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 14.44,
+      "latest_ratio_household": 10.31,
+      "latest_home_price": 407859,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "VT",
       "state_name": "Vermont",
-      "date": "2026-12-24",
-      "latest_ratio_single": 16.29,
-      "latest_ratio_household": 11.64,
-      "latest_home_price": 384842,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 16.33,
+      "latest_ratio_household": 11.67,
+      "latest_home_price": 384574,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "WA",
       "state_name": "Washington",
-      "date": "2026-12-24",
-      "latest_ratio_single": 15.88,
-      "latest_ratio_household": 11.35,
-      "latest_home_price": 572152,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 15.94,
+      "latest_ratio_household": 11.38,
+      "latest_home_price": 571979,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "WI",
       "state_name": "Wisconsin",
-      "date": "2026-12-24",
-      "latest_ratio_single": 14.09,
-      "latest_ratio_household": 10.06,
-      "latest_home_price": 331837,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 14.15,
+      "latest_ratio_household": 10.1,
+      "latest_home_price": 332004,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "WV",
       "state_name": "West Virginia",
-      "date": "2026-12-24",
-      "latest_ratio_single": 8.28,
-      "latest_ratio_household": 5.91,
-      "latest_home_price": 175078,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 8.31,
+      "latest_ratio_household": 5.93,
+      "latest_home_price": 175053,
+      "latest_mortgage_rate": 7.25
     },
     {
       "state": "WY",
       "state_name": "Wyoming",
-      "date": "2026-12-24",
-      "latest_ratio_single": 16.3,
-      "latest_ratio_household": 11.64,
-      "latest_home_price": 364724,
-      "latest_mortgage_rate": 7.21
+      "date": "2026-12-31",
+      "latest_ratio_single": 16.36,
+      "latest_ratio_household": 11.69,
+      "latest_home_price": 364883,
+      "latest_mortgage_rate": 7.25
     }
   ]
 }
